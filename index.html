@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPLT Grant Opportunities</title>
+<meta name="description" content="Grant deadlines and funding opportunities for land, water, food and cultural work in Rhode Island, Massachusetts and Connecticut, tracked by the Pocasset Pokanoket Land Trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a public deadline board for staff and partners, graphics-desk restraint
+   IDEA a field almanac for grant season: the coming year laid out as one strip, every deadline marked on it
+   PICTURE "The year ahead": each dated deadline a dot at true time scale, stacked by week, coloured by status
+   COLOUR white ground, cedar-swamp green band, cranberry for apply-now, marsh gold for next cycle, sage for rolling, grey for the rest
+   TYPE Newsreader 600 for titles and figures + Public Sans for text
+   LAYOUT laptop: green band (title and next-up left, four figures right), full-width year strip, filters, table; phone: title, figures 2x2, strip, filters, stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1713);--ink:light-dark(#13201a,#e5ede7);--mut:light-dark(#55645c,#a3b3aa);--line:light-dark(#dce3de,#23332b);--soft:light-dark(#f2f5f3,#14231c);--band:light-dark(#17392c,#0b2219);--bink:#f2f7f3;--bmut:#bcd0c4;--apply:light-dark(#b3123f,#ff7c99);--next:light-dark(#9a6200,#f0b850);--roll:light-dark(#2f7a52,#7fd1a2);--grey:light-dark(#8b958f,#7c8a83)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
+.top{background:var(--band);color:var(--bink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.find{font-size:18px;margin:14px 0 0;max-width:34em}
+.meta{font-size:14px;color:var(--bmut);margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fb{font:inherit;color:inherit;text-align:left;cursor:pointer;background:transparent;border:1px solid rgb(242 247 243 / .25);border-radius:10px;padding:12px 16px;min-height:44px}
+.fb:hover{background:rgb(242 247 243 / .08)}
+.fb:focus-visible{outline:2px solid var(--bink);outline-offset:2px}
+.fb b{display:block;font:600 clamp(30px,3.6vw,44px)/1.05 Newsreader,Georgia,serif}
+.fb span{font-size:14px;color:var(--bmut)}
+.fb.hot b{color:#ffb2c3}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:14px;color:var(--mut)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sw.a{background:var(--apply)}
+.sw.n{background:var(--next)}
+.sw.r{background:var(--roll)}
+.sw.o{background:var(--grey)}
+.sub{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.tl{position:relative;height:clamp(230px,24vw,290px);margin-top:12px}
+.tl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tl text{font:14px "Public Sans",system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tl .mc{fill:var(--ink);font-weight:700}
+.tl .an{fill:var(--ink);font-weight:600}
+.ax{stroke:var(--ink)}
+.gl{stroke:var(--line)}
+.ld{stroke:var(--ink)}
+.dot{stroke:var(--bg);stroke-width:1.5;cursor:pointer}
+.dot.a{fill:var(--apply)}
+.dot.n{fill:var(--next)}
+.dot.r{fill:var(--roll)}
+.dot.o{fill:var(--grey)}
+.dot:hover,.dot:focus-visible{stroke:var(--ink);stroke-width:2.5;outline:none}
+.tip{position:absolute;z-index:2;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;pointer-events:none}
+.list{border-top:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin:16px 0 6px}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select,button{font:16px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;min-height:44px;padding:8px 10px}
+#q{width:min(260px,100%)}
+.ctl button,.empty button{cursor:pointer;background:var(--soft)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--apply);outline-offset:2px}
+.count{margin:0;font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--mut);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;transition:background 1.2s}
+td:nth-child(1){width:44%}
+td:nth-child(2){width:30%}
+td a{font-weight:700;text-underline-offset:3px;text-decoration-thickness:1px}
+.fn{font-size:15px;color:var(--mut);margin-top:4px}
+.tg{font-size:14px;color:var(--mut);margin-top:6px}
+.dt{white-space:nowrap}
+.dl{display:inline-block;white-space:nowrap;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:14px;font-weight:700;background:var(--soft)}
+.dl.hot{color:var(--apply);background:color-mix(in srgb,var(--apply) 14%,transparent)}
+.dl.warm{color:var(--next);background:color-mix(in srgb,var(--next) 16%,transparent)}
+.dl.past{color:var(--mut)}
+.sm{font-size:14px;color:var(--mut);margin-top:6px}
+.bs{font-weight:700;color:var(--ink)}
+.pill{display:inline-block;white-space:nowrap;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;font-size:14px;font-weight:700}
+.pill.a{background:var(--apply);border-color:var(--apply);color:var(--bg)}
+.pill.n{color:var(--next)}
+.pill.r{color:var(--roll)}
+.pill.o{color:var(--mut)}
+.new{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:13px;font-weight:700;color:var(--bg);background:var(--roll);white-space:nowrap}
+tr.flash td{background:color-mix(in srgb,var(--next) 18%,transparent)}
+.empty{padding:28px 12px;color:var(--mut)}
+.foot{background:var(--soft);font-size:15px;color:var(--mut)}
+.foot p{max-width:70ch;margin:0 0 8px}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl label:first-child{grid-column:1/-1}#q,.ctl select{width:100%}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;width:auto;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}td{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>PPLT grant opportunities</h1>
+   <p class="find" id="find">Loading the current list…</p>
+   <p class="meta" id="meta">Pocasset Pokanoket Land Trust · land, water, food and culture funding in RI, MA and CT · refreshed every Monday</p>
+  </div>
+  <div class="figs">
+   <button class="fb hot" type="button" data-f="open"><b id="k1">–</b><span>Open now</span></button>
+   <button class="fb" type="button" data-f="30"><b id="k2">–</b><span>Due in 30 days</span></button>
+   <button class="fb" type="button" data-f="365"><b id="k3">–</b><span>Deadlines in the next 12 months</span></button>
+   <button class="fb" type="button" data-f="all"><b id="k4">–</b><span>Programs tracked</span></button>
+  </div>
+ </div>
+</header>
+<section class="band" aria-labelledby="yh">
+ <div class="wrap">
+  <div class="hd"><h2 id="yh">The year ahead</h2><p class="key"><span><i class="sw a"></i>Apply now</span><span><i class="sw n"></i>Next cycle (date projected)</span><span><i class="sw r"></i>Rolling</span><span><i class="sw o"></i>Other</span></p></div>
+  <p class="sub" id="ysub">Each dot is one deadline, stacked by week. Select a dot to find it in the list.</p>
+  <div class="tl" id="tl"><svg id="tls" role="img" aria-label="Grant deadlines over the next twelve months"></svg><div class="tip" id="tip" hidden></div></div>
+ </div>
+</section>
+<section class="band list" id="list" aria-labelledby="lh">
+ <div class="wrap">
+  <div class="hd"><h2 id="lh">All opportunities</h2><p class="count" id="count" aria-live="polite"></p></div>
+  <form class="ctl" id="ctl">
+   <label for="q">Search<input id="q" type="search" placeholder="Program, funder or topic" autocomplete="off"></label>
+   <label for="fs">Status<select id="fs"></select></label>
+   <label for="ft">Theme<select id="ft"></select></label>
+   <label for="fg">Where<select id="fg"></select></label>
+   <label for="fd">Due<select id="fd"><option value="">Any time</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option><option value="365">Next 12 months</option><option value="none">No set date</option></select></label>
+   <label for="so">Sort<select id="so"><option value="soon">Soonest deadline</option><option value="added">Recently added</option><option value="az">Program A–Z</option></select></label>
+   <button type="button" id="rs">Reset</button>
+  </form>
+  <div class="scroll"><table class="stack"><thead><tr><th scope="col">Program</th><th scope="col">Deadline</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody id="tb"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div>
+ </div>
+</section>
+<footer class="band foot">
+ <div class="wrap">
+  <p>Compiled by the Pocasset Pokanoket Land Trust's Land Division from funders' own pages and refreshed every Monday. <b>Estimated</b> dates are projected from the last cycle and <b>Listed — verify</b> dates come from a secondary list: confirm every date with the funder before you plan around it.</p>
+  <p><a href="data/grants.csv">Download the list (CSV)</a> · <a href="data/grants.json">JSON</a></p>
+ </div>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const t0=new Date();t0.setHours(0,0,0,0);
+const DAY=864e5,BASE=pd('2026-12-01');
+const dn=d=>Math.round((d-t0)/DAY);
+const fd=(d,o)=>d.toLocaleDateString('en-US',o||{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const ORDER=['Apply now','Next cycle','Rolling / anytime','Relationship / renew','Partner route only','Watch'];
+const cls=s=>s==='Apply now'?'a':s==='Next cycle'?'n':s==='Rolling / anytime'?'r':'o';
+const left=n=>n<0?'passed':n===0?'today':n===1?'1 day':n+' days';
+const KEY='pplt-grants-view';
+const DEF={q:'',s:'',t:'',g:'',d:'',o:'soon'};
+const MAP=[['#q','q'],['#fs','s'],['#ft','t'],['#fg','g'],['#fd','d'],['#so','o']];
+const svg=$('#tls'),box=$('#tl'),tip=$('#tip'),tb=$('#tb');
+let st={...DEF},rows=[];
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const fill=(id,label,vals)=>{$(id).innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')};
+const sync=()=>{for(const [id,k] of MAP){const el=$(id);el.value=st[k];if(el.value!==st[k]){st[k]=DEF[k];el.value=st[k]}}};
+
+const row=r=>{
+ const url=/^https?:\/\//i.test(r.url)?r.url:'#';
+ const when=r.d?`<span class="dt">${esc(fd(r.d))}</span><span class="dl ${r.n<0?'past':r.n<=30?'hot':r.n<=90?'warm':''}">${esc(left(r.n))}</span>`:'<span class="dt">No set date</span>';
+ const geo=r.geo==='Check'?'area: see funder':r.geo;
+ return `<tr id="g-${esc(r.id)}"><td data-l="Program"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.program)}</a>${r.isNew?'<span class="new">New</span>':''}<div class="fn">${esc(r.funder)}</div><div class="tg">${esc(r.theme)} · ${esc(geo)}</div></td><td data-l="Deadline">${when}<div class="sm"><span class="bs">${esc(r.basis)}.</span> ${esc(r.detail)}</div></td><td data-l="Amount">${esc(r.amount)}</td><td data-l="Status"><span class="pill ${cls(r.status)}">${esc(r.status)}</span></td></tr>`;
+};
+
+function head(){
+ const up=rows.filter(r=>r.n!=null&&r.n>=0).sort((a,b)=>a.n-b.n||a.program.localeCompare(b.program));
+ $('#k1').textContent=rows.filter(r=>r.status==='Apply now'&&(r.n==null||r.n>=0)).length;
+ $('#k2').textContent=up.filter(r=>r.n<=30).length;
+ $('#k3').textContent=up.filter(r=>r.n<=365).length;
+ $('#k4').textContent=rows.length;
+ const short={weekday:'short',month:'short',day:'numeric'};
+ const [a,b]=up;
+ $('#find').textContent=a?`Next up: ${a.program}, ${fd(a.d,short)} (${left(a.n)})`+(b?`, then ${b.program}, ${fd(b.d,short)}.`:'.'):'No dated deadlines ahead right now; the rolling and watch lists are below.';
+ const ck=rows.map(r=>pd(r.checked)).filter(Boolean).sort((x,y)=>y-x)[0];
+ if(ck)$('#meta').textContent=`Pocasset Pokanoket Land Trust · checked through ${fd(ck,{month:'short',day:'numeric',year:'numeric'})} · refreshed every Monday`;
+ const end=new Date(t0.getFullYear()+1,t0.getMonth(),t0.getDate());
+ const long={month:'short',day:'numeric',year:'numeric'};
+ $('#ysub').textContent=`${fd(t0,long)} to ${fd(end,long)}. Each dot is one deadline, stacked by week; select a dot to find it in the list.`;
+}
+
+function list(){
+ const q=st.q.trim().toLowerCase();
+ const ok=r=>(!q||r.hay.includes(q))&&(!st.s||r.status===st.s)&&(!st.t||r.theme===st.t)&&(!st.g||r.geo===st.g)&&(!st.d||(st.d==='none'?r.n==null:r.n!=null&&r.n>=0&&r.n<=+st.d));
+ const sk=r=>r.n==null?2e6:r.n<0?3e6-r.n:r.n;
+ const v=rows.filter(ok).sort(st.o==='az'?(a,b)=>a.program.localeCompare(b.program):st.o==='added'?(a,b)=>((b.a||0)-(a.a||0))||sk(a)-sk(b):(a,b)=>sk(a)-sk(b)||a.program.localeCompare(b.program));
+ tb.innerHTML=v.length?v.map(row).join(''):'<tr><td colspan="4" class="empty">Nothing matches these filters. <button type="button" id="rs2">Show everything</button></td></tr>';
+ $('#count').textContent=`Showing ${v.length} of ${rows.length}`;
+ save();
+}
+
+function draw(){
+ const W=box.clientWidth,H=box.clientHeight;
+ if(!W||!H||!rows.length)return;
+ const m={l:6,r:6,t:40,b:46},iw=W-m.l-m.r,ih=H-m.t-m.b,base=m.t+ih;
+ const x=n=>m.l+iw*n/365;
+ const pts=rows.filter(r=>r.n!=null&&r.n>=0&&r.n<=365);
+ const wk=new Map();
+ for(const p of pts){const k=Math.floor(p.n/7);if(!wk.has(k))wk.set(k,[]);wk.get(k).push(p)}
+ let mx=1;
+ for(const a of wk.values()){a.sort((p,q)=>ORDER.indexOf(p.status)-ORDER.indexOf(q.status));mx=Math.max(mx,a.length)}
+ const r=Math.max(2.5,Math.min(7,iw/53/2-.8,ih/(mx*2.25)));
+ const cy=j=>base-r-2-j*(2*r+1.5);
+ const cxk=k=>x(Math.min(k*7+3.5,364));
+ let s=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${base+.5}" y2="${base+.5}"/>`;
+ const ms=[new Date(t0.getFullYear(),t0.getMonth(),1)];
+ for(;;){const l=ms[ms.length-1],nm=new Date(l.getFullYear(),l.getMonth()+1,1);if(dn(nm)>=365)break;ms.push(nm)}
+ ms.forEach((mo,i)=>{
+  const a=Math.max(0,dn(mo)),b=Math.min(365,dn(new Date(mo.getFullYear(),mo.getMonth()+1,1)));
+  if(i>0){const xx=x(a).toFixed(1);s+=`<line class="gl" x1="${xx}" x2="${xx}" y1="${m.t-8}" y2="${base}"/>`}
+  if(b-a<14||(W<560&&i%2))return;
+  const cx=x((a+b)/2).toFixed(1),n=pts.filter(p=>p.n>=a&&p.n<b).length;
+  const lab=mo.toLocaleDateString('en-US',{month:'short'})+(i===0||mo.getMonth()===0?' ’'+String(mo.getFullYear()).slice(2):'');
+  s+=`<text x="${cx}" y="${base+19}" text-anchor="middle">${esc(lab)}</text>`;
+  if(n)s+=`<text class="mc" x="${cx}" y="${base+38}" text-anchor="middle">${n}</text>`;
+ });
+ for(const [k,a] of wk){const cx=cxk(k).toFixed(1);a.forEach((p,j)=>{s+=`<circle class="dot ${cls(p.status)}" cx="${cx}" cy="${cy(j).toFixed(1)}" r="${r.toFixed(1)}" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="${esc(p.program)}, ${esc(fd(p.d))}"></circle>`})}
+ const nx=pts.slice().sort((p,q)=>p.n-q.n)[0];
+ if(nx){
+  const k=Math.floor(nx.n/7),cx=cxk(k),top=cy(wk.get(k).length-1)-r-4,max=W<560?24:44;
+  const nm=nx.program.length>max?nx.program.slice(0,max-1)+'…':nx.program;
+  s+=`<line class="ld" x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top.toFixed(1)}" y2="${m.t-20}"/><text class="an" x="${(cx+6).toFixed(1)}" y="${m.t-24}">Next: ${esc(nm)} · ${esc(fd(nx.d,{month:'short',day:'numeric'}))}</text>`;
+ }
+ svg.innerHTML=s;
+}
+
+function showTip(c){
+ const p=rows.find(r=>r.id===c.dataset.id);if(!p)return;
+ tip.textContent='';
+ const b=document.createElement('b'),d=document.createElement('div');
+ b.textContent=p.program;d.textContent=`${fd(p.d)} · ${left(p.n)} · ${p.status}`;
+ tip.append(b,d);tip.hidden=false;
+ const bx=box.getBoundingClientRect(),cb=c.getBoundingClientRect();
+ tip.style.left=Math.max(0,Math.min(cb.left-bx.left+cb.width/2-130,bx.width-tip.offsetWidth))+'px';
+ tip.style.top=Math.max(0,cb.top-bx.top-tip.offsetHeight-8)+'px';
+}
+function reset(){st={...DEF};sync();list()}
+function go(id){
+ let tr=document.getElementById('g-'+id);
+ if(!tr){reset();tr=document.getElementById('g-'+id)}
+ if(!tr)return;
+ tr.scrollIntoView({block:'center'});tr.classList.add('flash');
+ setTimeout(()=>tr.classList.remove('flash'),1600);
+}
+
+function init(data){
+ rows=data.map(r=>{const d=pd(r.next),a=pd(r.added);return{...r,d,a,n:d?dn(d):null,isNew:!!(a&&a>BASE&&dn(a)>=-14),hay:[r.program,r.funder,r.theme,r.geo,r.amount,r.detail].join(' ').toLowerCase()}});
+ const uniq=k=>[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort();
+ fill('#fs','All statuses',ORDER.filter(s=>rows.some(r=>r.status===s)));
+ fill('#ft','All themes',uniq('theme'));
+ fill('#fg','All areas',uniq('geo'));
+ sync();head();list();draw();
+}
+
+for(const [id,k] of MAP)$(id).addEventListener(id==='#q'?'input':'change',e=>{st[k]=e.target.value;list()});
+$('#rs').addEventListener('click',reset);
+$('#ctl').addEventListener('submit',e=>e.preventDefault());
+tb.addEventListener('click',e=>{if(e.target.id==='rs2')reset()});
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{
+ const f=b.dataset.f;st={...DEF,o:st.o};
+ if(f==='open')st.s='Apply now';else if(f!=='all')st.d=f;
+ sync();list();$('#list').scrollIntoView();
+}));
+svg.addEventListener('mouseover',e=>{if(e.target.classList.contains('dot'))showTip(e.target)});
+svg.addEventListener('focusin',e=>{if(e.target.classList.contains('dot'))showTip(e.target)});
+svg.addEventListener('mouseout',()=>{tip.hidden=true});
+svg.addEventListener('focusout',()=>{tip.hidden=true});
+svg.addEventListener('click',e=>{const c=e.target.closest('.dot');if(c)go(c.dataset.id)});
+svg.addEventListener('keydown',e=>{const c=e.target.closest('.dot');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(c.dataset.id)}});
+const ro=new ResizeObserver(()=>draw());
+ro.observe(box);
+
+fetch('data/grants.json',{cache:'no-cache'})
+ .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(init)
+ .catch(()=>{$('#find').textContent='The grant list did not load. Refresh the page to try again.';tb.innerHTML='<tr><td colspan="4" class="empty">The data file (data/grants.json) did not load.</td></tr>'});
+}
+</script>
+</body>
+</html>
