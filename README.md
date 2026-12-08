@@ -19,6 +19,22 @@ Link straight to a tab by adding its name: `https://ryanpocasset.github.io/pplt-
 - Each run re-checks deadlines against funders' own pages, adds new programs, edits only its own `data/<list>.json`, runs `python3 scripts/build_data.py <list>` and commits only files under `data/`.
 - The grant opportunities list comes from the team's private Claude Sheet. Team fields (status, owners, notes, amounts requested and awarded, fit notes, contacts) never come here.
 - `scripts/build_data.py` checks every record (ids, links, dates, allowed labels), keeps text about PPLT's own plans, properties and partners off the site, sorts the list and writes the matching CSV. If anything is malformed it prints the problems and writes nothing.
+- It also runs a date check (below). Each weekly run resolves every `CHECK` line on the funder's page before publishing, and lists any it can't settle for a person to look at.
+
+## Date check
+
+Some funders write dates day first: the Mohamed bin Zayed fund's `04/01/2027` is January 4, not April 1. So the build refuses any numeric date like that in a record's text, and every date is written with the month spelled out.
+
+After validating, the build prints a `CHECK` line, without blocking, for any record whose dates need a second look:
+
+- the next date isn't written in the record's text (an estimate has to name the past deadline it repeats, same month and day)
+- a weekday doesn't match its date ("Tue Jan 31, 2027" when Jan 31, 2027 is a Sunday)
+- the next date has passed, or is more than 15 months out
+- the next date reads as an opening date ("opens Jan 4") rather than a deadline
+- the status doesn't fit the dates (open before the window opens, Next cycle with a confirmed deadline weeks away)
+- another tab lists the same program with a different date, and neither record's text explains it
+
+It ends with `Date check as of <today>: nothing to verify.` or a count of dates to verify. `--today=YYYY-MM-DD` runs it as of another day.
 
 ## Files
 
