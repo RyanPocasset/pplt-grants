@@ -60,3 +60,7 @@ Grant opportunities: **Confirmed** is on the funder's page, **Recurring** is the
 Bank, corporate and farm lists: **Confirmed** dates are posted by the funder, **Expected** dates follow last year's pattern, **Rolling** programs take requests anytime, and **TBD** means no date is announced.
 
 Confirm every date with the funder before you plan around it.
+
+## License
+
+© 2026 Pocasset Pokanoket Land Trust. All rights reserved. You're welcome to use the site, link to it and embed it unchanged with its credit; the code, text and data aren't licensed for reuse without permission. Third-party data and libraries keep their own terms. See [`LICENSE`](LICENSE).
